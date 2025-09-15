@@ -1,0 +1,193 @@
+agronomic_research_task:
+  description: >
+    Research comprehensive information about {crop_name} cultivation in {location}.
+    Include ideal growing conditions, soil requirements, climate preferences,
+    common varieties suitable for the region, typical yield expectations,
+    and regional farming practices. Focus on information specific to the
+    current growth stage: {growth_stage}.
+    
+    Research should cover:
+    - Optimal temperature and humidity ranges
+    - Soil type and pH requirements
+    - Planting and harvesting seasons for the region
+    - Common varieties grown in {location}
+    - Regional cultivation challenges
+    - Best practices for {growth_stage} stage
+  expected_output: >
+    A detailed research report in markdown format covering all aspects of
+    {crop_name} cultivation in {location}, with specific focus on {growth_stage}.
+    Save the output to outputs/step1_agronomic_research.md
+  agent: agronomic_researcher
+  output_file: outputs/step1_agronomic_research.md
+
+weather_analysis_task:
+  description: >
+    Analyze current weather conditions and historical patterns for {location}.
+    Retrieve and analyze:
+    - Current temperature, humidity, rainfall, and wind conditions
+    - 7-day weather forecast
+    - Historical weather patterns for the current season
+    - Weather-related risks for {crop_name} at {growth_stage}
+    - Recommendations for weather-related crop management
+    
+    Provide insights on how current and forecasted weather conditions
+    might affect {crop_name} growth and any weather-related actions needed.
+  expected_output: >
+    A comprehensive weather analysis report including current conditions,
+    forecast, historical data, and crop-specific weather recommendations.
+    Save the output to outputs/step2_weather_analysis.md
+  agent: weather_analyst
+  output_file: outputs/step2_weather_analysis.md
+  context:
+    - agronomic_research_task
+
+soil_analysis_task:
+  description: >
+    Research soil conditions and requirements for {crop_name} in {location}.
+    Analyze:
+    - Typical soil types in {location}
+    - Optimal soil pH range for {crop_name}
+    - Common soil nutrient deficiencies in the region
+    - Soil preparation requirements for {growth_stage}
+    - Soil testing recommendations
+    - Soil amendments needed for optimal growth
+    
+    Cross-reference with regional soil surveys and agricultural extension data.
+  expected_output: >
+    A detailed soil analysis report with specific recommendations for
+    {crop_name} cultivation in {location} soils. Include soil testing
+    recommendations and preparation guidelines.
+    Save the output to outputs/step3_soil_analysis.md
+  agent: soil_scientist
+  output_file: outputs/step3_soil_analysis.md
+  context:
+    - agronomic_research_task
+
+pest_disease_diagnosis_task:
+  description: >
+    Analyze the reported issue: "{observed_issues}" for {crop_name} at {growth_stage}.
+    Provide detailed diagnosis including:
+    - Possible causes of the observed symptoms
+    - Common pests and diseases affecting {crop_name} in {location}
+    - Seasonal pest and disease patterns
+    - Diagnostic criteria to confirm the issue
+    - Severity assessment and urgency of treatment
+    - Similar symptoms and differential diagnosis
+    
+    Research images and detailed descriptions of potential problems
+    to help with accurate identification.
+  expected_output: >
+    A comprehensive diagnosis report identifying likely causes of "{observed_issues}"
+    with detailed descriptions, images references, and severity assessment.
+    Include differential diagnosis and confirmation methods.
+    Save the output to outputs/step4_diagnosis.md
+  agent: pest_disease_diagnostician
+  output_file: outputs/step4_diagnosis.md
+  context:
+    - agronomic_research_task
+    - weather_analysis_task
+
+remediation_strategy_task:
+  description: >
+    Based on the diagnosis of "{observed_issues}", develop comprehensive
+    treatment and prevention strategies. Focus on:
+    - Immediate treatment options (organic and chemical)
+    - Long-term management strategies
+    - Integrated pest management approaches
+    - Prevention methods for future occurrences
+    - Application timing and methods
+    - Safety considerations and precautions
+    - Cost-effective solutions suitable for the region
+    
+    Prioritize eco-friendly and sustainable solutions while ensuring effectiveness.
+  expected_output: >
+    A detailed remediation plan with immediate and long-term strategies,
+    including specific product recommendations, application schedules,
+    and prevention measures. Include organic alternatives and IPM approaches.
+    Save the output to outputs/step5_remediation_plan.md
+  agent: remediation_strategist
+  output_file: outputs/step5_remediation_plan.md
+  context:
+    - pest_disease_diagnosis_task
+    - soil_analysis_task
+    - weather_analysis_task
+
+nutrient_management_task:
+  description: >
+    Create a comprehensive nutrient management plan for {crop_name} at {growth_stage}
+    in {location}. Include:
+    - Specific nutrient requirements for current growth stage
+    - Fertilizer recommendations (types and quantities)
+    - Application timing and methods
+    - Seasonal fertilization schedule
+    - Organic and synthetic fertilizer options
+    - Soil testing schedule recommendations
+    - Nutrient deficiency symptom identification
+    - Regional fertilizer availability and costs
+  expected_output: >
+    A detailed nutrient management plan with specific fertilizer recommendations,
+    application schedules, and monitoring guidelines for optimal {crop_name} nutrition.
+    Save the output to outputs/step6_nutrient_plan.md
+  agent: nutrient_management_planner
+  output_file: outputs/step6_nutrient_plan.md
+  context:
+    - soil_analysis_task
+    - agronomic_research_task
+
+resource_optimization_task:
+  description: >
+    Develop resource optimization strategies for {crop_name} cultivation in {location}.
+    Focus on:
+    - Water usage optimization and irrigation scheduling
+    - Best irrigation methods for the crop and region
+    - Water conservation techniques
+    - Energy-efficient farming practices
+    - Resource waste reduction strategies
+    - Sustainable farming practices
+    - Cost optimization recommendations
+    - Environmental impact minimization
+    
+    Consider current weather patterns and regional water availability.
+  expected_output: >
+    A comprehensive resource optimization plan covering water management,
+    irrigation scheduling, and sustainable farming practices with specific
+    recommendations for reducing costs and environmental impact.
+    Save the output to outputs/step7_resource_optimization.md
+  agent: resource_optimizer
+  output_file: outputs/step7_resource_optimization.md
+  context:
+    - weather_analysis_task
+    - soil_analysis_task
+    - nutrient_management_task
+
+final_report_generation_task:
+  description: >
+    Synthesize all previous research and analysis into a comprehensive,
+    farmer-friendly advisory report for {crop_name} cultivation in {location}.
+    The report should include:
+    - Executive summary with key recommendations
+    - Current situation assessment
+    - Immediate action items for {growth_stage}
+    - Step-by-step implementation guide
+    - Timeline for recommended actions
+    - Expected outcomes and monitoring guidelines
+    - Contact information for local agricultural extension services
+    - Cost estimates for recommended interventions
+    
+    Translate all technical information into simple, actionable language
+    that farmers can easily understand and implement.
+  expected_output: >
+    A comprehensive, easy-to-understand advisory report that consolidates
+    all findings into actionable recommendations for the farmer. Include
+    prioritized action items, timelines, and practical implementation steps.
+    Save the output to outputs/final_agri_report.md
+  agent: final_report_generator
+  output_file: outputs/final_agri_report.md
+  context:
+    - agronomic_research_task
+    - weather_analysis_task
+    - soil_analysis_task
+    - pest_disease_diagnosis_task
+    - remediation_strategy_task
+    - nutrient_management_task
+    - resource_optimization_task

@@ -1,0 +1,9 @@
+crewai
+crewai-tools
+python-dotenv
+requests
+pydantic
+langchain
+langchain-google-genai
+google-generativeai
+asyncio
