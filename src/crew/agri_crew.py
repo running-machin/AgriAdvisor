@@ -35,7 +35,7 @@ class AgriAdvisorCrew:
         # )
         gemini_api_key =os.getenv("GOOGLE_API_KEY")
         self.llm = LLM(
-            model="gemini/gemini-1.5-flash",
+            model="gemini/gemini-2.0-flash-lite",
             api_key=gemini_api_key,
         )
 
